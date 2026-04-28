@@ -1,0 +1,35 @@
+<div class="container">
+    <div class="row">
+        <div class="col-12 text-center mt-4">
+            <span>{{pregunta1.text}}</span>
+        </div>
+    </div>
+    <div class="container d-flex justify-content-around p-4 w-75">
+        @for(respuesta of pregunta1.opcionesRespuesta;track respuesta){
+        <div class="">
+            <button class="btn btn-primary btn-lg">{{respuesta}}</button>
+        </div>
+        }
+    </div>
+
+
+
+</div>
+
+<div class="container">
+    @for(pregunta of preguntas; track pregunta.id){
+    <div class="row">
+        <div class="col-12 text-center mt-4">
+            <span>{{pregunta.text}}</span>
+        </div>
+
+    </div>
+    @for(respuesta of pregunta.opcionesRespuesta; track $index){
+    <div class=" d-flex justify-content-around p-4">
+
+        <button class="btn btn-primary btn-lg" (click)="validarRespuesta(pregunta.id,$index)">{{respuesta}}</button>
+    </div>
+    }
+    }
+
+</div>
